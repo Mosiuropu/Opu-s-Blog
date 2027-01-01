@@ -1,5 +1,7 @@
 # Opu's Blog
 
+> **Redirect:** This blog has been merged into [Mosiur's Blog](https://mosiuropu.github.io/Mosiur-s-Blog/). For the latest content, visit that site.
+
 A personal linked-notes site (digital garden) built with Jekyll and made for
 Obsidian notes. Wikilinks, backlinks, tags, search and a table of contents
 work out of the box.
