@@ -1,101 +1,91 @@
-# Notenote.link
+# Opu's Blog
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/7b37d412-1240-44dd-8539-a7001465b57a/deploy-status)](https://app.netlify.com/sites/notenotelink/deploys)
+A personal linked-notes site (digital garden) built with Jekyll and made for
+Obsidian notes. Wikilinks, backlinks, tags, search and a table of contents
+work out of the box.
 
-## Update !
+The site is based on [notenote.link](https://github.com/Maxence-L/notenote.link)
+by Maxence-L, which is based on
+[Simply Jekyll](https://github.com/raghuveerdotnet/simply-jekyll) by
+raghuveerdotnet. Both are MIT licensed. The licence text is in
+[LICENSE](LICENSE).
 
-Hi everyone ! I recently updated the template so that you can now link headers : [[note#header\\|title]], which is done natively in Obsidian. Besides, there are now header links that appear on hover. As my notes get longer and longer, this functionnality became very necessary for meaningful linkings. If you see a bug, please open an issue about it !
+## Live site
 
-## What is this?
+The site is built and deployed by GitHub Actions to GitHub Pages:
+<https://mosiuropu.github.io/Opu-s-Blog/>
 
-A digital garden using a custom version of `simply-jekyll`, optimised for integration with [Obsidian](https://obsidian.md). It is more oriented on note-taking and aims to help you build a nice knowledge base that can scale with time. 
+## Run the site on your machine
 
-**Demo is here: [notenote.link](https://notenote.link)**
+You need Ruby 3.1 or newer and Bundler.
 
-If you want to see a more refined example, you can check my notes (in french) at [arboretum.link](https://www.arboretum.link/). Build time is approx. 15 seconds, FYI.
+```bash
+bundle install
+bundle exec jekyll serve
+```
 
-Issues are welcome, including feedback ! Don't hesitate to ask if you can't find a solution. 💫
+Then open <http://127.0.0.1:4000/Opu-s-Blog/> in your browser.
 
-![screenshot](/assets/img/screenshot.png)
+To build the files only:
 
-## What is different?
+```bash
+bundle exec jekyll build
+```
 
-- Markdown is fully-compatible with Obsidian (including Latex delimiters!)
-- There are now only notes (no blog posts).
-- There are cosmetic changes (ADHD-friendly code highlighting, larger font, larger page)
-- Code is now correctly indented
-- Wikilinks, but also alt-text wikilinks (with transclusion!) are usable.
+The output is in `_site/`.
 
-## How do I use this?
+## Write a note
 
-You can click on this link and let the deploy-to-netlify-for-free-script do the rest !
+1. Add a Markdown file in `_notes/`.
+2. Start it with this front matter:
 
-[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/Maxence-L/notenote.link)
-
-Follow the [How to setup this site](https://notenote.link/notes/how-to-setup-this-site) guide, written by [raghuveerdotnet](https://github.com/raghuveerdotnet) and then adapted for this fork.
-
-If you want to use it with Github Pages, it is possible, [please read this](https://github.com/Maxence-L/notenote.link/issues/5#issuecomment-762508069).
-
-## How can I participate?
-
-Open an issue to share feedback or propose features. Star the repo if you like it! 🌟
-
-## How do I customize this for my needs?
-
-Things to modify to make it yours:
-
-- Meta content in [\_layouts/post.html](_layouts/post.html):
-    ```html
-    <meta content="My linked notebook" property="og:site_name"/>
-    ```
-- The favicon and profile are here: [assets/img/](assets/img/)
-- The main stuff is in [\_config.yml](_config.yml):
-    ```yaml
-    title: notenotelink.netlify.com
-    name: notenote.link
-    user_description: My linked notebook
-
-    notes_url: "https://notenotelink.netlify.com/"
-    profile_pic: /assets/img/profile.png
-    favicon: /assets/img/favicon.png
-    copyright_name: MIT
-
-    baseurl: "/" # the subpath of your site, e.g. /blog
-    url: "https://notenotelink.netlify.com/" # the base hostname & protocol for your site, e.g. http://example.com
-    encoding: utf-8
-    ```
-- You may want to change the copyright in [\_includes/footer.html](_includes/footer.html):
-   ```html
-   <p id="copyright-notice">Licence MIT</p>
+   ```yaml
+   ---
+   layout: post
+   title: My note
+   content-type: notes
+   tags: [tag1, tag2]
+   ---
    ```
 
-## How do I remove the "seasons" feature for the notes?
+3. Link to other notes with `[[Note title]]`.
+4. Link to a web page with `[[Text::https://example.com]]`.
+5. Add `[[Note title|Shown text]]` to set your own link text.
+6. Add `[[Note title#Header]]` to link to a header.
 
-Delete what's inside [\_includes/feed.html](_includes/feed.html) and replace it with:
+Tags, backlinks and the table of contents are generated for each note.
 
-```liquid
-{%- if page.permalink == "/" -%}
-    {%- for item in site.notes -%}
-        <div class="feed-title-excerpt-block disable-select" data-url="{{site.url}}{{item.url}}">
-            <a href="{{ item.url }}" style="text-decoration: none; color: #555555;">
-            {%- if item.status == "Ongoing" or item.status == "ongoing" -%}
-                <ul style="padding-left: 20px; margin-top: 20px;" class="tags">
-                    <li style="padding: 0 5px; border-radius: 10px;" class="tag"><b>Status: </b>{{item.status | capitalize }}</li>
-                </ul>
-                <p style="margin-top: 0px;" class="feed-title">{{ item.title }}</p>
-            {%- else -%}
-                <p class="feed-title">{{ item.title }}</p>
-            {%- endif -%}
-                <p class="feed-excerpt">{{ item.content | strip_html | strip | escape | truncate: 200}}</p>
-            </a>
-        </div>
-    {%- endfor -%}
-{%- endif -%}
-````
+## Change the site settings
 
-On command-line, you can run `bundle exec jekyll serve` then go to `localhost:4000` to check the result.
+Edit `_config.yml`. The main keys are:
 
-## What's coming?
+| Key | Meaning |
+| --- | --- |
+| `title` | Site title in the header |
+| `name` | Your name |
+| `user_description` | One line under your name |
+| `url` | Host name, for example `https://mosiuropu.github.io` |
+| `baseurl` | Path part, for example `/Opu-s-Blog` |
+| `profile_pic`, `favicon` | Image paths |
 
-- [Open-transclude](https://subpixel.space/entries/open-transclude/) integration in the template, if possible.
-- Different themes! - Please tell me which you'd like to have!
+To test on `http://127.0.0.1:4000/` without a path part, run:
+
+```bash
+bundle exec jekyll serve --baseurl ""
+```
+
+## Project structure
+
+| Path | Content |
+| --- | --- |
+| `_config.yml` | Site settings |
+| `_layouts/` | Page templates |
+| `_includes/` | Header, footer, search, backlinks and other parts |
+| `_notes/` | Your notes and site help notes |
+| `assets/` | CSS, JavaScript and images |
+| `index.md`, `about.md`, `tags.md`, `notes.md` | Top-level pages |
+| `.github/workflows/pages.yml` | Build and deploy job |
+
+## Licence
+
+MIT. See [LICENSE](LICENSE).

@@ -1,18 +1,18 @@
-title: notenote.link
-name: My linked notebook
-user_description: notenote.link
-notes_url: "https://notenote.link.netlify.app"
+title: Opu's Blog
+name: Mosiur Rahman Apu
+user_description: Notes on plant breeding, data science and open tools.
+notes_url: "https://mosiuropu.github.io/Opu-s-Blog"
 profile_pic: /assets/img/profile.png
 favicon: /assets/img/favicon.png
-copyright_name: MIT
-baseurl: "/" # the subpath of your site, e.g. /blog
-url: "https://notenote.link.netlify.app/" # the base hostname & protocol for your site, e.g. http://example.com
+copyright_name: Mosiur Rahman Apu
+baseurl: "/Opu-s-Blog" # the subpath of your site, e.g. /blog
+url: "https://mosiuropu.github.io" # the base hostname and protocol for your site
 encoding: utf-8
 
 # Build settings
 theme: null
 plugins:
-  - jekyll-feed 
+  - jekyll-feed
   - jekyll-sitemap
   - jekyll-toc
 
