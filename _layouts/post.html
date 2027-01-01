@@ -7,53 +7,42 @@
     <meta content="width=device-width, initial-scale=1" name="viewport" />
     <meta content="{{ site.title }}" property="og:site_name"/>
     <meta content="{{ site.user_description }}" property="og:description">
-    <meta content="{{ site.url }}/about/" property="article:author">
-
+    <meta content="{{ '/about/' | absolute_url }}" property="article:author">
 
     {%- if page.title -%}
     <meta content="{{ page.title }}" property="og:title">
     <meta content="article" property="og:type">
-    <meta content="{{ site.url }}{{ page.url }}" property="og:url">
+    <meta content="{{ page.url | absolute_url }}" property="og:url">
     {%- else -%}
     <meta content="website" property="og:type">
-    <meta content="{{ site.url }}{{ page.url }}" property="og:url">
+    <meta content="{{ page.url | absolute_url }}" property="og:url">
     {%- endif -%}
 
-    <title>{{site.title}}</title>
+    <title>{{ site.title }}</title>
 
-    <link rel="canonical" href="{{site.url}}{{page.url}}"/>
+    <link rel="canonical" href="{{ page.url | absolute_url }}"/>
     <link rel="apple-touch-icon" href="{{ site.profile_pic | relative_url }}">
     <link rel="stylesheet" type="text/css" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"/>
 
     <link rel="icon" href="{{ site.favicon | relative_url }}" type="image/png" sizes="16x16"/>
     <link href="{{ '/assets/css/style.css' | relative_url }}" rel="stylesheet" media="all" class="default"/>
 
-    <!--[if IE]>
-        <link href="{{ '/assets/css/ie-target.css' | relative_url }}" rel="stylesheet" type="text/css"/>
-    <![endif]-->
-    <!--<link href="/assets/css/prism.css" rel="stylesheet" />-->
-    <link rel="alternate" type="application/rss+xml" href="{{ site.url }}/feed.xml">
+    <link rel="alternate" type="application/rss+xml" href="{{ '/feed.xml' | absolute_url }}">
 
-
-</script>
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" id="MathJax-script" async></script>
-
 </head>
 
 <body>
-
-
-
-    <div class="container">                    
-        <div class = "box">
+    <div class="container">
+        <div class="box">
             {%- include header.html -%}
             {%- include feed.html -%}
 
-            {%- if page.content-type == "notes" 
-                or page.content-type == "post" 
+            {%- if page.content-type == "notes"
+                or page.content-type == "post"
                 or page.content-type == "eg" -%}
             <main>
-                <h1>{{page.title}}</h1>
+                <h1>{{ page.title }}</h1>
                 {%- include content.html -%}
                 <hr>
                 {%- include backlinks.html -%}
@@ -73,13 +62,9 @@
     </script>
     {%- include contextmenu.html -%}
 </body>
-
-
-
 </html>
 
-{%- if page.content-type == "notes"
-or page.content-type == "post" -%}
+{%- if page.content-type == "notes" or page.content-type == "post" -%}
 {%- if page.title != "Tags" -%}
 <script>for(let h of document.querySelectorAll('h2[id],h3[id],h4[id]'))h.innerHTML+=` <a href="#${h.id}" aria-hidden="true">#</a>`</script>
 {%- endif -%}
